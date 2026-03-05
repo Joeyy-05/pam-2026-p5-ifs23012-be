@@ -33,7 +33,8 @@ class TodoRepository : ITodoRepository {
 
         TodoDAO.wrapRows(query)
             .orderBy(TodoTable.createdAt to SortOrder.DESC)
-            .limit(n = perPage, offset = (page - 1) * perPage)
+            .limit(perPage)
+            .offset((page - 1) * perPage)
             .map(::todoDAOToModel)
     }
 
