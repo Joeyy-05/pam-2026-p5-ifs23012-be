@@ -31,6 +31,7 @@ class UserRepository : IUserRepository {
             name = user.name
             username = user.username
             password = user.password
+            about = user.about // Ditambahkan untuk proteksi jika ada insert about saat register
             createdAt = user.createdAt
             updatedAt = user.updatedAt
         }
@@ -49,6 +50,7 @@ class UserRepository : IUserRepository {
             userDAO.username = newUser.username
             userDAO.password = newUser.password
             userDAO.photo = newUser.photo
+            userDAO.about = newUser.about // [PERBAIKAN KRITIS]: Memasukkan about ke database
             userDAO.updatedAt = newUser.updatedAt
             true
         } else {
@@ -62,5 +64,4 @@ class UserRepository : IUserRepository {
         }
         rowsDeleted >= 1
     }
-
 }
